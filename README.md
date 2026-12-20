@@ -33,19 +33,44 @@ The website will use HTML, CSS and basic JavaScript. Orders will be demonstrated
 ## Folder Structure
 
 ```text
-IST-Electronics-Store/
+ISTech/
 ├── index.html
 ├── README.md
+├── CREDITS.txt
+│
 ├── pages/
 │   ├── products.html
-│   ├── order.html
+│   ├── pricelist.html
+│   ├── cart.html
 │   └── about.html
+│
 ├── css/
-│   └── style.css
+│   ├── style.css
+│   ├── products.css
+│   ├── cart.css
+│   ├── about.css
+│   └── home.css
+│
 ├── js/
+│   ├── data.js
 │   ├── products.js
-│   └── order.js
+│   ├── cart.js
+│   ├── home.js
+│   ├── icons.js
+│   └── store.js
+│
 └── images/
+│   ├── mark.svg
+│   ├── pi.jpg
+│   ├── sonar.jpg
+│   ├── uno.jpg
+│   └── products/
+│
+└── fonts/
+├── sonar.jpg
+    ├── Inter_400Regular.woff
+    ├── DMSans_700Bold.woff
+    └── Inter_700Bold.woff
 ```
 
 ## Development Workflow
