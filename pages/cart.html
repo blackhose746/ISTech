@@ -1,11 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Place an Order | IST Electronics Store</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart & booking — ISTech</title>
+  <meta name="description" content="Check quantities and totals, then try a pay-on-collection campus booking. No online payment required.">
+  <link rel="icon" href="../images/mark.svg">
+  <link rel="preload" href="../fonts/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cart.css">
+  <script defer src="../js/icons.js"></script>
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/store.js"></script>
+  <script defer src="../js/cart.js"></script>
 </head>
-<body>
-    <!-- Page content will be developed by the assigned group member. -->
+<body data-page="cart">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="strip">
+    <div class="wrap">
+      <span><span data-icon="pin"></span>IST Islamabad</span>
+      <a href="about.html#pickup"><span data-icon="package"></span>Campus pickup <i></i> Pay on collection</a>
+    </div>
+  </div>
+  <header class="header">
+    <div class="wrap bar">
+      <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span></button>
+      <a class="brand" href="../index.html" aria-label="ISTech home"><img src="../images/mark.svg" width="43" height="40" alt="">ISTech</a>
+      <nav id="nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="pricelist.html">Price list</a>
+        <a href="about.html">About</a>
+      </nav>
+      <form role="search" id="site-search" class="site-search" action="products.html">
+        <button class="search-submit" aria-label="Search products"><span data-icon="search"></span></button>
+        <input type="search" name="q" id="query" maxlength="80" autocomplete="off" placeholder="Search products..." aria-label="Search products" aria-controls="suggestions">
+        <kbd aria-hidden="true">/</kbd>
+        <div id="suggestions" class="suggestions" hidden></div>
+      </form>
+      <div class="head-actions">
+        <a class="icon-btn" id="saved-link" href="products.html?saved=1" aria-label="Saved products" title="Saved products"><span data-icon="heart"></span><i hidden></i></a>
+        <a class="icon-btn" id="cart-link" href="cart.html" aria-label="Cart" aria-current="page"><span data-icon="cart"></span><b id="cart-count">0</b></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="page-heading">
+      <div>
+        <div class="crumb"><a href="../index.html">Home</a> / <span id="cart-step">Cart</span></div>
+        <h1 id="cart-title">Your cart</h1>
+      </div>
+      <a href="products.html" class="text-link">Continue shopping</a>
+    </div>
+    <section class="empty" id="empty-cart" hidden>
+      <span data-icon="cart"></span>
+      <h2>Your cart is empty</h2>
+      <p>Add a part from the catalogue to start a campus pickup booking.</p>
+      <a class="button" href="products.html">Browse products</a>
+    </section>
+
+    <div class="checkout" id="checkout" hidden>
+      <section id="items" aria-label="Cart items"></section>
+      <form id="booking" hidden novalidate>
+        <div class="booking-heading">
+          <h2>Student details</h2>
+          <button type="button" class="text-link" id="edit-cart">Edit cart</button>
+        </div>
+        <p class="muted">This is a demo. Use sample details. Nothing you enter is sent or saved.</p>
+        <label>Full name
+          <input name="student" required maxlength="80" placeholder="Your full name" autocomplete="off">
+        </label>
+        <label>Email address
+          <input type="email" name="email" required maxlength="120" placeholder="student@example.com" autocomplete="off">
+        </label>
+        <div class="form-row">
+          <label>Registration number
+            <input type="text" name="registration" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" required placeholder="9 digits" autocomplete="off">
+          </label>
+          <label>Department
+            <span class="select">
+              <select name="department" required>
+                <option value="">Choose one</option>
+                <option value="EE">Electrical Engineering</option>
+                <option value="ME">Mechanical Engineering</option>
+                <option value="AE">Aerospace Engineering</option>
+                <option value="CE">Computer Engineering</option>
+                <option value="Other">Other</option>
+              </select>
+              <span data-icon="down"></span>
+            </span>
+          </label>
+        </div>
+        <label>Pickup notes (optional)
+          <textarea name="notes" rows="3" maxlength="240" placeholder="Any requests for collection?"></textarea>
+        </label>
+        <p id="form-error" role="alert"></p>
+      </form>
+      <aside class="summary">
+        <h2>Order summary</h2>
+        <div id="review-lines" hidden></div>
+        <div class="summary-line"><span id="subtotal-label">Subtotal</span><strong id="subtotal"></strong></div>
+        <div class="summary-line"><span>Campus pickup</span><strong>Free</strong></div>
+        <div class="summary-line total"><span>Total</span><strong id="total"></strong></div>
+        <button class="button" id="proceed">Book for pickup</button>
+        <button class="button" id="confirm" type="submit" form="booking" hidden>Confirm booking</button>
+        <div class="collection-note">
+          <span data-icon="package"></span>
+          <div><strong>Pay on collection</strong><p>IST Islamabad · Campus pickup</p></div>
+        </div>
+        <p class="disclaimer">Classroom demo. No payment or real reservation will be made.</p>
+      </aside>
+    </div>
+    <section id="receipt" hidden aria-live="polite"></section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a class="brand" href="../index.html" aria-label="ISTech home"><img src="../images/mark.svg" width="43" height="40" alt="">ISTech</a>
+        <nav aria-label="Footer">
+          <a href="products.html">Products</a>
+          <a href="pricelist.html">Price list</a>
+          <a href="about.html#pickup">Campus pickup</a>
+          <a href="about.html">About ISTech</a>
+        </nav>
+      </div>
+      <div class="credits">
+        <span>© 2026 ISTech · A student project by Musa Shuja, Saad and Sheeman</span>
+        <span>Demo store · <a href="about.html#credits">Photo credits</a></span>
+      </div>
+    </div>
+  </footer>
+  <dialog id="details" aria-labelledby="product-title"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
