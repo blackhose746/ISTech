@@ -1,65 +1,143 @@
-
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>ISTech — Engineering supplies for IST Islamabad</title>
-
+  <title>ISTech - Engineering supplies for IST Islamabad</title>
   <meta name="description" content="Find engineering tools, boards and components for your next IST project. Browse by department and try campus pickup.">
-
   <link rel="icon" href="images/mark.svg">
+  <link rel="preload" href="fonts/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/home.css">
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/home.js"></script>
 </head>
-
 <body data-page="home">
-
-  <!-- Homepage -->
-  <main>
-
-    <!-- Featured hardware section -->
-    <section class="hero">
-
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="strip">
+    <div class="wrap">
+      <span><span data-icon="pin"></span>IST Islamabad</span>
+      <a href="pages/about.html#pickup"><span data-icon="package"></span>Campus pickup <i></i> Pay on collection</a>
+    </div>
+  </div>
+  <header class="header">
+    <div class="wrap bar">
+      <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span></button>
+      <a class="brand" href="index.html" aria-label="ISTech home"><img src="images/mark.svg" width="43" height="40" alt="">ISTech</a>
+      <nav id="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="pages/products.html">Products</a>
+        <a href="pages/pricelist.html">Price list</a>
+        <a href="pages/about.html">About</a>
+      </nav>
+      <form role="search" id="site-search" class="site-search" action="pages/products.html">
+        <button class="search-submit" aria-label="Search products"><span data-icon="search"></span></button>
+        <input type="search" name="q" id="query" maxlength="80" autocomplete="off" placeholder="Search products..." aria-label="Search products" aria-controls="suggestions">
+        <kbd aria-hidden="true">/</kbd>
+        <div id="suggestions" class="suggestions" hidden></div>
+      </form>
+      <div class="head-actions">
+        <a class="icon-btn" id="saved-link" href="pages/products.html?saved=1" aria-label="Saved products" title="Saved products"><span data-icon="heart"></span><i hidden></i></a>
+        <a class="icon-btn" id="cart-link" href="pages/cart.html" aria-label="Cart"><span data-icon="cart"></span><b id="cart-count">0</b></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-label="Featured hardware" aria-roledescription="carousel" data-slide="0">
       <div class="hero-copy">
         <div class="eyebrow">Campus engineering store</div>
-
         <h1>Parts for your<br><em>next build.</em></h1>
+        <p>Electronics, tools and project supplies for engineering students at IST.</p>
+        <a class="button" href="pages/products.html">Shop all products</a>
+      </div>
+      <div class="stage">
+        <div class="blueprint" aria-hidden="true"></div>
+        <div class="part">
+          <img id="showcase-image" class="uno" width="600" height="600" fetchpriority="high" src="images/uno.jpg" alt="Arduino Uno R3 seen from above">
+        </div>
+        <button class="part-tag" data-view="ee01" aria-haspopup="dialog">
+          <span aria-live="polite"><strong>Arduino Uno R3</strong><small>PKR 1,850</small></span>
+          <span data-icon="plus"></span>
+        </button>
+      </div>
+      <div class="slide-controls">
+        <button class="prev" aria-label="Previous featured part"><span data-icon="left"></span></button>
+        <div class="dots">
+          <button aria-current="true" aria-label="Show Arduino Uno R3"></button>
+          <button aria-label="Show Raspberry Pi 4"></button>
+          <button aria-label="Show HC-SR04"></button>
+        </div>
+        <button class="next" aria-label="Next featured part"><span data-icon="right"></span></button>
+      </div>
+    </section>
 
-        <p>
-          Electronics, tools and project supplies
-          for engineering students at IST.
-        </p>
-
-        <a class="button" href="pages/products.html">
-          Shop all products
+    <section class="section" aria-labelledby="departments">
+      <div class="section-heading">
+        <h2 id="departments">Shop by department</h2>
+      </div>
+      <div class="department-grid">
+        <a class="department electrical" href="pages/products.html?dept=EE">
+          <h3>Electrical<br>Engineering</h3>
+          <span>6 products</span>
+          <img alt="" width="600" height="600" src="images/products/ee05.jpg">
+        </a>
+        <a class="department mechanical" href="pages/products.html?dept=ME">
+          <h3>Mechanical<br>Engineering</h3>
+          <span>6 products</span>
+          <img alt="" width="600" height="600" src="images/products/me02.jpg">
+        </a>
+        <a class="department aerospace" href="pages/products.html?dept=AE">
+          <h3>Aerospace<br>Engineering</h3>
+          <span>6 products</span>
+          <img alt="" width="600" height="600" src="images/products/ae04.jpg">
+        </a>
+        <a class="department computer" href="pages/products.html?dept=CE">
+          <h3>Computer<br>Engineering</h3>
+          <span>6 products</span>
+          <img alt="" width="600" height="600" src="images/products/ce01.jpg">
         </a>
       </div>
-
     </section>
 
-
-    <!-- Engineering departments -->
-    <section class="section">
-
+    <section class="section" aria-labelledby="featured">
       <div class="section-heading">
-        <h2>Shop by department</h2>
+        <h2 id="featured">Featured products</h2>
+        <a class="text-link" href="pages/products.html">View all products</a>
       </div>
-
+      <div class="product-grid" id="featured-products"></div>
     </section>
 
-
-    <!-- Featured products -->
-    <section class="section">
-
-      <div class="section-heading">
-        <h2>Featured products</h2>
+    <section class="quick-build" aria-labelledby="starter">
+      <div>
+        <div class="eyebrow">Project starter</div>
+        <h2 id="starter">Build a distance meter</h2>
+        <p>Connect an ultrasonic sensor to an Arduino and read the distance on your computer. Start with these four parts.</p>
+        <button class="button" id="add-kit">Add all four to cart</button>
       </div>
-
+      <div id="kit-items"></div>
     </section>
-
   </main>
-
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a class="brand" href="index.html" aria-label="ISTech home"><img src="images/mark.svg" width="43" height="40" alt="">ISTech</a>
+        <nav aria-label="Footer">
+          <a href="pages/products.html">Products</a>
+          <a href="pages/pricelist.html">Price list</a>
+          <a href="pages/about.html#pickup">Campus pickup</a>
+          <a href="pages/about.html">About ISTech</a>
+        </nav>
+      </div>
+      <div class="credits">
+        <span>© 2026 ISTech · A student project by Musa Shuja, Saad and Sheeman</span>
+        <span>Demo store · <a href="pages/about.html#credits">Photo credits</a></span>
+      </div>
+    </div>
+  </footer>
+  <dialog id="details" aria-labelledby="product-title"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
