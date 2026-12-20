@@ -67,7 +67,6 @@ ISTech/
 │   └── products/
 │
 └── fonts/
-├── sonar.jpg
     ├── Inter_400Regular.woff
     ├── DMSans_700Bold.woff
     └── Inter_700Bold.woff
