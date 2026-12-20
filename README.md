@@ -17,9 +17,9 @@ The website will use HTML, CSS and basic JavaScript. Orders will be demonstrated
 
 | Name | Registration number | Role | Planned responsibilities |
 | --- | --- | --- | --- |
-| Musa Shuja | 260401052 | Group Leader | To be assigned |
-| Muhammad Saad Khan | 260401021 | Member 1 | To be assigned |
-| Sheeman Wajid | 260401080 | Member 2 | To be assigned |
+| Musa Shuja | 260401052 | Group Leader |  Project setup, homepage, shared styling, About page and integration |
+| Muhammad Saad Khan | 260401021 | Member 1 | Product inventory, catalogue, product images and price list |
+| Sheeman Wajid | 260401080 | Member 2 | Shopping cart, booking form and cart functionality |
 
 ## Website Structure
 
