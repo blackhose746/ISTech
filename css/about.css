@@ -1,0 +1,24 @@
+.about-intro { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 7%; background: #eaf2ff; padding: 4.8% 6%; border-radius: 20px; overflow: hidden; }
+.about-intro h1 { margin: 18px 0 24px; font-size: clamp(2.45rem, 4.6vw, 4.3rem); line-height: 1.03; }
+.about-intro p { color: #34455e; max-width: 34em; }
+.about-intro p + p { margin-top: 12px; }
+.about-photo { transform: rotate(9deg) scale(1.17); mix-blend-mode: multiply; }
+.section p { margin-top: 12px; color: var(--muted); max-width: 55em; }
+.steps, .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: 23px; }
+.steps div { background: var(--soft); border-radius: var(--radius); padding: 28px; }
+.steps [data-icon] { margin-bottom: 24px; color: var(--blue); }
+.steps .icon { width: 28px; height: 28px; }
+.team > div { border-top: 1px solid var(--line); padding: 20px 0; }
+.team dt { font: 700 1.32rem/1.4 var(--heading); letter-spacing: -.03em; }
+.team dd { color: var(--muted); margin-top: 5px; }
+#credits { border-top: 1px solid var(--line); padding-top: 25px; }
+#credits h2 { font-size: 1.25rem; }
+#credits p { font-size: .93rem; }
+#credits a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 790px) {
+  .about-intro { grid-template-columns: 1fr; gap: 14px; padding: 34px 6%; }
+  .about-photo { margin: auto; width: 58%; max-width: 260px; transform: rotate(26deg); }
+  .steps, .team { grid-template-columns: 1fr; }
+  .steps div { padding: 24px; }
+  .team { gap: 0; }
+}
