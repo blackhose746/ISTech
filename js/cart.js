@@ -1,5 +1,3 @@
-// Cart data travels between pages as a short list of { id, qty } pairs.
-// Always look up prices from data.js, never from the browser's saved copy.
 function getCart() {
   return readList('istechCart').filter(row => row && findProduct(row.id) &&
     Number.isInteger(row.qty) && row.qty > 0 && row.qty <= 99);
@@ -48,8 +46,7 @@ showCount();
 window.addEventListener('pageshow', showCount);
 window.addEventListener('storage', showCount);
 
-
-
+// The rest of the file is for the cart page.
 let isBooking = false;
 function cartLine(row) {
   const p = findProduct(row.id);
@@ -118,8 +115,89 @@ function changeItem(event) {
   }
 }
 
+function validateBooking(form) {
+  const fields = form.elements;
+  const error = byId('form-error');
+  error.textContent = '';
+  form.querySelectorAll('[aria-invalid]').forEach(input => {
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+  });
+  const problems = [
+    [fields.student, fields.student.value.trim().length < 2, 'Please enter your full name.'],
+    [fields.email, !fields.email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.value), 'Please enter a valid email address.'],
+    [fields.registration, !/^\d{9}$/.test(fields.registration.value), 'Enter the nine digits of your registration number.'],
+    [fields.department, !fields.department.value, 'Choose your department.']
+  ];
+  for (const [input, invalid, message] of problems) {
+    if (invalid) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', 'form-error');
+      error.textContent = message;
+      (input.closest('.form-row') || input.closest('label')).after(error);
+      input.focus();
+      input.scrollIntoView({block: 'center'});
+      return false;
+    }
+  }
+  return true;
+}
+
+function confirmBooking(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const cart = getCart();
+  if (!cart.length || !isBooking) return renderCart();
+  if (!validateBooking(form)) return;
+
+  // The reference and receipt only exist on screen. No customer details are stored.
+  const ref = 'IST-' + Date.now().toString(36).slice(-6).toUpperCase();
+  const total = priceText(cartTotal(cart));
+  byId('cart-title').textContent = 'Booking confirmed';
+  byId('cart-step').textContent = 'Confirmation';
+  byId('checkout').hidden = true;
+  const receipt = byId('receipt');
+  receipt.innerHTML = `<span class="tick">${icon('check')}</span>
+    <h2>Demo booking ${ref}</h2>
+    <p>Campus pickup · IST Islamabad</p>
+    <div class="receipt-list">${reviewLines(cart)}</div>
+    <div class="summary-line total"><span>Pay on collection</span><strong>${total}</strong></div>
+    <p>This is a simulation. No order was sent and no payment was taken. Print this page to keep a copy before you leave.</p>
+    <div class="receipt-actions">
+      <button class="button" id="print-booking">${icon('print')} Print booking</button>
+      <a class="secondary" href="products.html">Back to products</a>
+    </div>`;
+  receipt.hidden = false;
+  byId('print-booking').onclick = () => window.print();
+  form.reset();
+  isBooking = false;
+  setCart([]);
+  window.scrollTo(0, 0);
+}
+
 if (page === 'cart') {
   byId('items').onclick = changeItem;
+  byId('proceed').onclick = () => {
+    isBooking = true;
+    renderCart();
+    window.scrollTo(0, 0);
+  };
+  byId('edit-cart').onclick = () => {
+    isBooking = false;
+    renderCart();
+    window.scrollTo(0, 0);
+  };
+  byId('booking').onsubmit = confirmBooking;
+  byId('booking').oninput = event => {
+    if (event.target.hasAttribute('aria-invalid')) {
+      event.target.removeAttribute('aria-invalid');
+      event.target.removeAttribute('aria-describedby');
+      byId('form-error').textContent = '';
+    }
+  };
+  window.addEventListener('storage', event => {
+    if (event.key === 'istechCart' && byId('receipt').hidden) renderCart();
+  });
   window.addEventListener('pageshow', () => {
     if (byId('receipt').hidden || getCart().length) renderCart();
   });
