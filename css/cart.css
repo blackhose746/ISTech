@@ -1,104 +1,93 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cart & booking — ISTech</title>
-  <meta name="description" content="Check quantities and totals, then try a pay-on-collection campus booking. No online payment required.">
-  <link rel="icon" href="../images/mark.svg">
-  <link rel="preload" href="../fonts/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/cart.css">
-  <script defer src="../js/icons.js"></script>
-  <script defer src="../js/data.js"></script>
-  <script defer src="../js/store.js"></script>
-  <script defer src="../js/cart.js"></script>
-</head>
-<body data-page="cart">
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="strip">
-    <div class="wrap">
-      <span><span data-icon="pin"></span>IST Islamabad</span>
-      <a href="about.html#pickup"><span data-icon="package"></span>Campus pickup <i></i> Pay on collection</a>
-    </div>
-  </div>
-  <header class="header">
-    <div class="wrap bar">
-      <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span></button>
-      <a class="brand" href="../index.html" aria-label="ISTech home"><img src="../images/mark.svg" width="43" height="40" alt="">ISTech</a>
-      <nav id="nav" aria-label="Main">
-        <a href="../index.html">Home</a>
-        <a href="products.html">Products</a>
-        <a href="pricelist.html">Price list</a>
-        <a href="about.html">About</a>
-      </nav>
-      <form role="search" id="site-search" class="site-search" action="products.html">
-        <button class="search-submit" aria-label="Search products"><span data-icon="search"></span></button>
-        <input type="search" name="q" id="query" maxlength="80" autocomplete="off" placeholder="Search products..." aria-label="Search products" aria-controls="suggestions">
-        <kbd aria-hidden="true">/</kbd>
-        <div id="suggestions" class="suggestions" hidden></div>
-      </form>
-      <div class="head-actions">
-        <a class="icon-btn" id="saved-link" href="products.html?saved=1" aria-label="Saved products" title="Saved products"><span data-icon="heart"></span><i hidden></i></a>
-        <a class="icon-btn" id="cart-link" href="cart.html" aria-label="Cart" aria-current="page"><span data-icon="cart"></span><b id="cart-count">0</b></a>
-      </div>
-    </div>
-  </header>
-  <main class="wrap" id="main">
-    <div class="page-heading">
-      <div>
-        <div class="crumb"><a href="../index.html">Home</a> / <span id="cart-step">Cart</span></div>
-        <h1 id="cart-title">Your cart</h1>
-      </div>
-      <a href="products.html" class="text-link">Continue shopping</a>
-    </div>
-    <section class="empty" id="empty-cart" hidden>
-      <span data-icon="cart"></span>
-      <h2>Your cart is empty</h2>
-      <p>Add a part from the catalogue to start a campus pickup booking.</p>
-      <a class="button" href="products.html">Browse products</a>
-    </section>
-
-    <div class="checkout" id="checkout" hidden>
-      <section id="items" aria-label="Cart items"></section>
-      <form id="booking" hidden novalidate>
-        <p id="form-error" role="alert"></p>
-      </form>
-      <aside class="summary">
-        <h2>Order summary</h2>
-        <div id="review-lines" hidden></div>
-        <div class="summary-line"><span id="subtotal-label">Subtotal</span><strong id="subtotal"></strong></div>
-        <div class="summary-line"><span>Campus pickup</span><strong>Free</strong></div>
-        <div class="summary-line total"><span>Total</span><strong id="total"></strong></div>
-        <button class="button" id="proceed">Book for pickup</button>
-        <button class="button" id="confirm" type="submit" form="booking" hidden>Confirm booking</button>
-        <div class="collection-note">
-          <span data-icon="package"></span>
-          <div><strong>Pay on collection</strong><p>IST Islamabad · Campus pickup</p></div>
-        </div>
-        <p class="disclaimer">Classroom demo. No payment or real reservation will be made.</p>
-      </aside>
-    </div>
-    <section id="receipt" hidden aria-live="polite"></section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <div class="footer-links">
-        <a class="brand" href="../index.html" aria-label="ISTech home"><img src="../images/mark.svg" width="43" height="40" alt="">ISTech</a>
-        <nav aria-label="Footer">
-          <a href="products.html">Products</a>
-          <a href="pricelist.html">Price list</a>
-          <a href="about.html#pickup">Campus pickup</a>
-          <a href="about.html">About ISTech</a>
-        </nav>
-      </div>
-      <div class="credits">
-        <span>© 2026 ISTech · A student project by Musa Shuja, Saad and Sheeman</span>
-        <span>Demo store · <a href="about.html#credits">Photo credits</a></span>
-      </div>
-    </div>
-  </footer>
-  <dialog id="details" aria-labelledby="product-title"></dialog>
-  <div id="toast" role="status" aria-live="polite" hidden></div>
-</body>
-</html>
+.checkout { display: grid; gap: 4%; grid-template-columns: minmax(0, 1.75fr) minmax(335px, 1fr); align-items: start; }
+#items { border-top: 1px solid var(--line); }
+.cart-item {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 105px 1fr auto auto 38px;
+  gap: clamp(12px, 1.5vw, 26px);
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+.thumb { background: var(--soft); border-radius: 12px; padding: 11px; }
+.thumb:hover { background: #e9effc; }
+.cart-name .spec { margin-block: 5px; }
+.unit { font: 700 .88rem var(--heading); }
+.line-total { font: 700 1rem var(--heading); min-width: 94px; text-align: right; }
+.remove { color: var(--muted); }
+.remove .icon { width: 19px; height: 19px; }
+.remove:hover { background: #ffeff0; color: #a92738; }
+.checkout h2 { font-size: 1.55rem; }
+.summary { position: sticky; top: 104px; border: 1px solid var(--line); padding: clamp(20px, 2vw, 30px); border-radius: var(--radius); background: #f7f9fc; }
+.summary h2 { margin-bottom: 22px; }
+.summary-line { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin: 14px 0; font-size: .95rem; }
+.summary-line strong { font-family: var(--heading); white-space: nowrap; }
+.total { border-top: 1px solid #d7dfea; padding-top: 19px; margin: 20px 0; font: 700 1.18rem var(--heading); letter-spacing: -.02em; }
+.total strong { font-size: 1.4rem; letter-spacing: -.04em; }
+.summary .button { width: 100%; }
+.collection-note { display: flex; gap: 14px; align-items: flex-start; font-size: .9rem; margin: 25px 0 18px; }
+.collection-note [data-icon] { color: var(--blue); }
+.collection-note .icon { width: 23px; height: 23px; }
+.collection-note p { margin-top: 3px; color: var(--muted); }
+.disclaimer { padding-top: 16px; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
+#booking { padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); }
+.booking-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#booking .muted { margin: 12px 0 23px; font-size: .93rem; }
+#booking label { display: grid; gap: 8px; font: 700 .95rem var(--heading); margin-top: 20px; }
+#booking input, #booking select, #booking textarea {
+  display: block;
+  padding: 12px 14px;
+  font: 1rem/1.5 Inter, sans-serif;
+  border: 1px solid #cdd5e1;
+  border-radius: 8px;
+  width: 100%;
+}
+#booking select { padding-right: 37px; text-overflow: ellipsis; }
+#booking textarea { resize: vertical; }
+#booking :is(input, select, textarea):focus { outline: 3px solid #e0e9ff; border-color: var(--blue); }
+#booking [aria-invalid="true"] { border-color: #b42332; outline-color: #ffe1e4; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+#form-error:not(:empty) { font-size: .94rem; color: #ad1a2e; margin-top: 8px; }
+#review-lines { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 20px; }
+#review-lines .summary-line { font-size: .88rem; align-items: start; }
+main:has(#receipt:not([hidden])) { max-width: 665px; }
+#receipt { max-width: 665px; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 4vw, 38px); }
+#receipt .tick { display: inline-grid; place-items: center; background: #dcf7ec; color: var(--green); width: 49px; height: 49px; margin-bottom: 20px; border-radius: 50%; }
+#receipt .tick svg { width: 29px; height: 29px; }
+#receipt p { color: var(--muted); margin: 12px 0 23px; }
+.receipt-list { padding-top: 7px; border-top: 1px solid var(--line); }
+.receipt-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media(max-width: 1130px) {
+  .checkout { gap: 28px; }
+  .cart-item { grid-template-columns: 90px 1fr auto 36px; gap: 12px; }
+  .cart-item .stepper { grid-area: 2/2/3/3; justify-self: start; }
+  .cart-item .thumb { grid-row: 1/3; }
+  .cart-name { grid-column: 2/4; }
+  .line-total { grid-area: 2/3/3/5; }
+  .remove { grid-area: 1/4/2/5; }
+  .form-row { display: block; }
+}
+@media(max-width: 870px) {
+  .checkout { grid-template-columns: 1fr; }
+  .summary { position: static; }
+  .form-row { display: grid; }
+}
+@media(max-width: 600px) {
+  .cart-item { grid-template-columns: 64px 1fr auto 32px; gap: 10px; padding-block: 20px; }
+  .cart-item .thumb { grid-row: 1; padding: 6px; }
+  .cart-item .stepper { grid-column: 1/3; margin-top: 5px; }
+  .remove { justify-self: end; }
+  .cart-name h3 { font-size: 1.06rem; }
+  .form-row { display: block; }
+  #booking { padding: 19px; }
+  .page-heading { flex-wrap: wrap; align-items: center; }
+  .page-heading .text-link { align-self: end; }
+  #cart-title { font-size: 1.97rem; }
+  .total, .total strong { font-size: 1.15rem; }
+  .summary-line { gap: 7px; }
+}
+@media print {
+  #receipt { border: none; padding: 0; }
+  .receipt-actions, #receipt .tick { display: none; }
+  #booking, #checkout .button, .cart-item .remove { display: none; }
+  .summary { position: static; }
+}
