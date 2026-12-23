@@ -2,9 +2,9 @@
 
 A semester project for Applications of ICT at the Institute of Space Technology (Fall 2026).
 
-**Group number:** 9
-**Section:** EE-25-B  
-**Live website:** https://blackhose746.github.io/ISTech/ 
+**Group number:** 9\
+**Section:** EE-25-B\
+**Live website:** https://blackhose746.github.io/ISTech/ \
 **Project Board:** https://github.com/users/blackhose746/projects/1
 
 ## Project Description
