@@ -2,14 +2,12 @@
 
 A semester project for Applications of ICT at the Institute of Space Technology (Fall 2026).
 
-**Group number:** 9
-**Section:** EE-25-B  
-**Live website:** Pending GitHub Pages deployment  
-**Project board:** Link to be added
+**Group number:** 9     **Section:** EE-25-B  
+**Live website:** https://blackhose746.github.io/ISTech/ 
 
 ## Project Description
 
-IST Electronics Store is a website for students to browse electronic components, microcontrollers, sensors, tools and engineering project kits. Users will be able to check product prices and availability, select a product and quantity, and place a simulated order for campus pickup.
+IST Electronics Store is a website for students to browse electronic components, microcontrollers, sensors, tools and engineering project kits. Users can explore producs, check their prices and availability, search and filter the catalogue, manage their shopping cart, and place a simulated order for campus pickup.
 
 The website will use HTML, CSS and basic JavaScript. Orders will be demonstrated on the frontend without a database or real payments.
 
@@ -25,10 +23,16 @@ The website will use HTML, CSS and basic JavaScript. Orders will be demonstrated
 
 | Page | Planned features |
 | --- | --- |
-| Home | Store introduction, featured products, images and group member names |
-| Product Catalogue | Product names, categories, prices and availability in a table, with search and category filters |
-| Place an Order | Customer details, product selection, quantity, price calculation, validation and order confirmation |
-| About & Contact | Store information, contact details and campus pickup instructions |
+| Home | Store introduction, featured products, images and department navigation |
+| Product Catalogue | Product listings, categories, prices and availability, with search and category filters |
+| Cart & Order Form | Cart management, quantity selection, price calculation, customer details, and order confirmation |
+| About | Store information, group details, credits, and campus pickup instructions |
+
+## Development Workflow
+
+- Project tasks were organized through GitHub Issues and a Project Board.
+- Group members contributed using individual branches, commits, and pull requests.
+- The completed website is intended to be published through GitHub Pages.
 
 ## Folder Structure
 
@@ -71,15 +75,3 @@ ISTech/
     ├── DMSans_700Bold.woff
     └── Inter_700Bold.woff
 ```
-
-## Development Workflow
-
-- Tasks will be created as repository issues and assigned to group members on a public GitHub Project Board.
-- The board will use To Do, In Progress and Done columns.
-- Each member will work on their own branch and contribute through pull requests into `main`.
-- Each member will make at least five meaningful commits throughout the project.
-- The website will be tested and published using GitHub Pages.
-
-## Project Status
-
-Initial project setup. Website development is pending.
